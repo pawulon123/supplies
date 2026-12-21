@@ -22,12 +22,12 @@ export class Esp32Service {
     );
 
     // Telegram - alarm
-    if (dto.type === 'alarm') {
-      await this.sendTelegramAlert(data);
-    }
-
+    // if (dto.type === 'alarm') {
+    // }
+    
     // SMS - zdarzenie z ESP32
     if (data.event?.trim()) {
+      await this.sendTelegramAlert(data);
       await this.sendSmsAlert(data);
     }
 
